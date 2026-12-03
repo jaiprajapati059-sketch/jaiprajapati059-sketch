@@ -1,0 +1,60 @@
+name: Render Animated Profile Cards
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs daily at 00:00 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'profile/**'
+      - '.github/workflows/profile-cards.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fonttools pillow requests
+
+      - name: Fetch @fontsource fonts (Bricolage Grotesque & Fragment Mono)
+        run: |
+          mkdir -p profile/fonts
+          npm install @fontsource/bricolage-grotesque @fontsource/fragment-mono
+          cp node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-500-normal.woff profile/fonts/
+          cp node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff profile/fonts/
+          cp node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff profile/fonts/
+          cp node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff profile/fonts/
+
+      - name: Render SVG Cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: jaiprajapati059-sketch
+        run: |
+          python profile/render.py
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add profile/cards/*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): update animated SVG cards"
+            git push
+          else
+            echo "No changes to SVG cards."
+          fi
