@@ -46,34 +46,6 @@
 
 <br/>
 
-<!-- 9. GitHub Achievements Hexagon Badges -->
-<img src="./profile/cards/09-achievements.svg" width="100%" alt="GitHub Achievements" />
-
-<br/>
-
-<!-- 10. Highlights / Coding Cards -->
-<img src="./profile/cards/10-cp-stats.svg" width="100%" alt="Highlights" />
-
-<br/>
-
-<!-- 11. Pinned Projects Grid (Clickable Links) -->
-<p align="center">
-  <a href="https://github.com/jaiprajapati059-sketch/AeroSentinel">
-    <img src="./profile/cards/11a-project-1.svg" width="49%" alt="AeroSentinel" />
-  </a>
-  <a href="https://github.com/jaiprajapati059-sketch/ar-spatial-canvas">
-    <img src="./profile/cards/11b-project-2.svg" width="49%" alt="AR Spatial Canvas" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/jaiprajapati059-sketch">
-    <img src="./profile/cards/11c-project-3.svg" width="49%" alt="EquiScan" />
-  </a>
-  <a href="https://jaiportfolio-one.vercel.app">
-    <img src="./profile/cards/11d-project-4.svg" width="49%" alt="3D Particle Portfolio" />
-  </a>
-</p>
-
 <!-- 12. LinkedIn, Portfolio & Gmail Buttons -->
 <p align="center">
   <a href="https://www.linkedin.com/in/jai-prajapati-1a061132a/">
