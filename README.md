@@ -51,8 +51,8 @@
 
 <br/>
 
-<!-- 10. Competitive Programming Cards -->
-<img src="./profile/cards/10-cp-stats.svg" width="100%" alt="Competitive Programming" />
+<!-- 10. Highlights / Coding Cards -->
+<img src="./profile/cards/10-cp-stats.svg" width="100%" alt="Highlights" />
 
 <br/>
 
@@ -74,8 +74,7 @@
   </a>
 </p>
 
-<!-- 12. 7 Social & Coding Profile Buttons (13.4% each) -->
-<!-- 12. Social & Profile Buttons -->
+<!-- 12. LinkedIn, Portfolio & Gmail Buttons -->
 <p align="center">
   <a href="https://www.linkedin.com/in/jai-prajapati-1a061132a/">
     <img src="./profile/cards/12b-btn-linkedin.svg" width="13.4%" alt="LinkedIn" />
@@ -83,17 +82,8 @@
   <a href="https://jaiportfolio-one.vercel.app">
     <img src="./profile/cards/12g-btn-portfolio.svg" width="13.4%" alt="Portfolio" />
   </a>
-  <a href="mailto:jaiprajapati059@gmail.com">
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jaiprajapati059@gmail.com">
     <img src="./profile/cards/12a-btn-email.svg" width="13.4%" alt="Email" />
-  </a>
-  <a href="https://www.codechef.com/">
-    <img src="./profile/cards/12d-btn-codechef.svg" width="13.4%" alt="CodeChef" />
-  </a>
-  <a href="https://www.geeksforgeeks.org/">
-    <img src="./profile/cards/12e-btn-gfg.svg" width="13.4%" alt="GeeksforGeeks" />
-  </a>
-  <a href="https://www.hackerrank.com/">
-    <img src="./profile/cards/12f-btn-hackerrank.svg" width="13.4%" alt="HackerRank" />
   </a>
 </p>
 
