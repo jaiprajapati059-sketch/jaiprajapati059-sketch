@@ -746,4 +746,26 @@ def build_08_trophies(data):
         parts.append(f'<text x="{cx}" y="234" text-anchor="middle" class="mono" font-size="12" fill="#A29C94">{esc(label)}</text>')
     write_card("08-trophies.svg", wrap_svg(w, h, used, "", "\n".join(parts)))
 
-def build_09_achievements
+def build_09_achievements():
+    w, h = 1280, 210
+    badges = [
+        ("Pull Shark", "x2", "#FF8A3D"),
+        ("YOLO", "x1", "#FFD45C"),
+        ("Quickdraw", "x1", "#8FD694"),
+        ("Pair Extraordinaire", "x2", "#FF9EB1"),
+    ]
+    used = "GitHub Achievements" + "".join(b[0] + b[1] for b in badges)
+    parts = ['<text x="40" y="42" class="heading" font-size="20">GitHub Achievements</text>']
+    for i, (name, mult, col) in enumerate(badges):
+        cx = 190 + i * 290
+        cy = 124
+        pts = " ".join(
+            f"{cx + 38*math.cos(math.pi/3*k - math.pi/6):.1f},{cy + 38*math.sin(math.pi/3*k - math.pi/6):.1f}"
+            for k in range(6)
+        )
+        parts.append(f'<polygon points="{pts}" fill="#181A1F" stroke="{col}" stroke-width="2.5"/>')
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="12" fill="{col}"/>')
+        parts.append(f'<rect x="{cx+20}" y="{cy-38}" width="28" height="18" rx="6" fill="{col}"/>')
+        parts.append(f'<text x="{cx+34}" y="{cy-25}" text-anchor="middle" class="mono" font-size="11" fill="#0F1012">{esc(mult)}</text>')
+        parts.append(f'<text x="{cx}" y="182" text-anchor="middle" class="body" font-size="14">{esc(name)}</text>')
+    write_card("09-achievements.svg", wrap_svg(w, h, used, "", "\n".join(parts)))
