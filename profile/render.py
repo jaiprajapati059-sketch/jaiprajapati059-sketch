@@ -73,18 +73,13 @@ USER_CONFIG = {
         }
     ],
     "cp_stats": [
-        {"platform": "CodeChef", "icon": "codechef", "count": "3★", "label": "Competitive Coding", "bg": "#FF8A3D", "pct": 68},
-        {"platform": "GeeksforGeeks", "icon": "geeksforgeeks", "count": "180+", "label": "DSA & Core CS", "bg": "#FF9EB1", "pct": 76},
-        {"platform": "HackerRank", "icon": "hackerrank", "count": "5★", "label": "Python & SQL", "bg": "#8FD694", "pct": 84},
-        {"platform": "Portfolio", "icon": "github", "count": "3D", "label": "Live Web Builds", "bg": "#FFD45C", "pct": 80}
+        {"platform": "Portfolio", "icon": "react", "count": "3D", "label": "Live Web Builds", "bg": "#FF8A3D", "pct": 85},
+        {"platform": "GitHub", "icon": "github", "count": "24+", "label": "Public Repositories", "bg": "#FFD45C", "pct": 78}
     ],
     "buttons": [
-        {"file": "12a-btn-email.svg", "label": "Email", "icon": "github", "accent": "#FF8A3D"},
         {"file": "12b-btn-linkedin.svg", "label": "LinkedIn", "icon": "linkedin", "accent": "#FFD45C"},
-        {"file": "12d-btn-codechef.svg", "label": "CodeChef", "icon": "codechef", "accent": "#FF9EB1"},
-        {"file": "12e-btn-gfg.svg", "label": "GFG", "icon": "geeksforgeeks", "accent": "#8FD694"},
-        {"file": "12f-btn-hackerrank.svg", "label": "HackerRank", "icon": "hackerrank", "accent": "#FF8A3D"},
-        {"file": "12g-btn-portfolio.svg", "label": "Portfolio", "icon": "react", "accent": "#FFD45C"}
+        {"file": "12g-btn-portfolio.svg", "label": "Portfolio", "icon": "react", "accent": "#FF8A3D"},
+        {"file": "12a-btn-email.svg", "label": "Email", "icon": "github", "accent": "#8FD694"}
     ]
 }
 
@@ -119,7 +114,6 @@ def darken_hex(hex_color, factor=0.72):
     if len(c) != 6:
         return "#FF8A3D"
     r, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
-    # Darken very bright/light colors so brand icons stay crisp on cream/dark surfaces
     luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
     if luminance > 175:
         r = int(r * factor)
@@ -299,16 +293,15 @@ def parse_graphql(user):
     }
 
 def build_avatar_tiles(grid_n=22, radius=74):
-    """Build ~450 circular colour tiles sampled from a geometric emblem."""
     img = Image.new("RGB", (grid_n, grid_n), (15, 16, 18))
     px = img.load()
     palette_rgb = [
-        (255, 138, 61),   # tangerine
-        (255, 212, 92),   # butter
-        (143, 214, 148),  # sage
-        (255, 158, 177),  # blush
-        (243, 238, 230),  # cream
-        (38, 41, 46),     # charcoal
+        (255, 138, 61),
+        (255, 212, 92),
+        (143, 214, 148),
+        (255, 158, 177),
+        (243, 238, 230),
+        (38, 41, 46),
     ]
     cx, cy = (grid_n - 1) / 2.0, (grid_n - 1) / 2.0
     for y in range(grid_n):
@@ -410,7 +403,6 @@ def build_01_header(data):
             f'<circle cx="{ax + tx:.1f}" cy="{ay + ty:.1f}" r="{tr:.1f}" fill="{col}" class="{cls}"/>'
         )
 
-    # 52 radial bars around avatar
     halo_svg = []
     weeks = data["weeks"][-52:]
     for i in range(52):
@@ -428,7 +420,6 @@ def build_01_header(data):
             f'stroke="{h_col}" stroke-width="3.2" stroke-linecap="round"/>'
         )
 
-    # 8 orbiting tech logos on dashed circle
     orbit_keys = ["python", "java", "javascript", "react", "tensorflow", "threejs", "github", "linkedin"]
     orbit_svg = [
         f'<circle cx="{ax}" cy="{ay}" r="128" fill="none" stroke="{PALETTE["border"]}" stroke-width="1.2" stroke-dasharray="5 6"/>'
@@ -440,7 +431,6 @@ def build_01_header(data):
         orbit_svg.append(f'<circle cx="{ox+11:.1f}" cy="{oy+11:.1f}" r="15" fill="#181A1F" stroke="{PALETTE["border"]}"/>')
         orbit_svg.append(icon_markup(k, ox, oy, 22))
 
-    # Right column details
     rx = 415
     role_text = USER_CONFIG["roles"][0]
     role_w = FONTS.measure_text("mono_400", role_text, 20)
@@ -566,8 +556,6 @@ def build_03_tech_stack():
         )
         for i, skill in enumerate(items):
             base_ang = (2 * math.pi * i) / len(items)
-            anim_id = f"orb_{r_idx}_{i}"
-            # SMIL animateMotion along ellipse + scale/opacity pulse
             pts = []
             steps = 24
             for s in range(steps + 1):
@@ -588,7 +576,6 @@ def build_03_tech_stack():
     write_card("03-tech-stack.svg", wrap_svg(w, h, used, "\n".join(css), f"<defs>{''.join(defs)}</defs>\n" + "\n".join(parts)))
 
 def build_04_stats_and_langs(data):
-    # 04a-stats.svg (630x340)
     w, h = 630, 340
     metrics = [
         ("Commits", data["commits"], "#FF8A3D"),
@@ -607,7 +594,6 @@ def build_04_stats_and_langs(data):
         bars.append(f'<text x="{bx+22}" y="{by-16}" text-anchor="middle" class="mono" font-size="13" fill="#F3EEE6">{val}</text>')
         bars.append(f'<text x="{bx+22}" y="284" text-anchor="middle" class="mono" font-size="12" fill="#A29C94">{esc(label)}</text>')
 
-    # Gold 3D rank coin on right
     coin_x, coin_y = 525, 175
     bars.append(
         f'<circle cx="{coin_x}" cy="{coin_y}" r="54" fill="#FFD45C" stroke="#FF8A3D" stroke-width="4"/>'
@@ -617,7 +603,6 @@ def build_04_stats_and_langs(data):
     )
     write_card("04a-stats.svg", wrap_svg(w, h, used, "", "\n".join(bars)))
 
-    # 04b-languages.svg (630x340)
     langs = data["languages"]
     used_l = "Most Used Languages" + "".join(l["name"] + str(l["pct"]) for l in langs)
     l_parts = ['<text x="28" y="42" class="heading" font-size="20">Most Used Languages</text>']
@@ -672,7 +657,6 @@ def build_06_tetris(data):
     w, h = 1280, 260
     used = "Contribution Tetris Less More Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"
     cells = ['<text x="40" y="38" class="heading" font-size="20">Contribution Tetris</text>']
-    # Gantry rail above grid
     cells.append('<line x1="60" y1="58" x2="1220" y2="58" stroke="#26292E" stroke-width="3"/>')
     cells.append('<rect x="580" y="50" width="36" height="16" rx="4" fill="#FFD45C"/>')
     cells.append('<line x1="598" y1="66" x2="598" y2="82" stroke="#FFD45C" stroke-width="2"/>')
@@ -762,115 +746,4 @@ def build_08_trophies(data):
         parts.append(f'<text x="{cx}" y="234" text-anchor="middle" class="mono" font-size="12" fill="#A29C94">{esc(label)}</text>')
     write_card("08-trophies.svg", wrap_svg(w, h, used, "", "\n".join(parts)))
 
-def build_09_achievements():
-    w, h = 1280, 210
-    badges = [
-        ("Pull Shark", "x2", "#FF8A3D"),
-        ("YOLO", "x1", "#FFD45C"),
-        ("Quickdraw", "x1", "#8FD694"),
-        ("Pair Extraordinaire", "x2", "#FF9EB1"),
-    ]
-    used = "GitHub Achievements" + "".join(b[0] + b[1] for b in badges)
-    parts = ['<text x="40" y="42" class="heading" font-size="20">GitHub Achievements</text>']
-    for i, (name, mult, col) in enumerate(badges):
-        cx = 190 + i * 290
-        cy = 124
-        pts = " ".join(
-            f"{cx + 38*math.cos(math.pi/3*k - math.pi/6):.1f},{cy + 38*math.sin(math.pi/3*k - math.pi/6):.1f}"
-            for k in range(6)
-        )
-        parts.append(f'<polygon points="{pts}" fill="#181A1F" stroke="{col}" stroke-width="2.5"/>')
-        parts.append(f'<circle cx="{cx}" cy="{cy}" r="12" fill="{col}"/>')
-        parts.append(f'<rect x="{cx+20}" y="{cy-38}" width="28" height="18" rx="6" fill="{col}"/>')
-        parts.append(f'<text x="{cx+34}" y="{cy-25}" text-anchor="middle" class="mono" font-size="11" fill="#0F1012">{esc(mult)}</text>')
-        parts.append(f'<text x="{cx}" y="182" text-anchor="middle" class="body" font-size="14">{esc(name)}</text>')
-    write_card("09-achievements.svg", wrap_svg(w, h, used, "", "\n".join(parts)))
-
-def build_10_cp_stats():
-    w, h = 1280, 230
-    used = "Competitive Programming"
-    parts = ['<text x="40" y="38" class="heading" font-size="20">Competitive Programming</text>']
-    card_w = 285
-    for i, item in enumerate(USER_CONFIG["cp_stats"]):
-        used += item["platform"] + item["count"] + item["label"]
-        x = 40 + i * 305
-        y = 58
-        bg = item["bg"]
-        bar_w = int((card_w - 40) * (item["pct"] / 100.0))
-        parts.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="148" rx="14" fill="{bg}"/>')
-        parts.append(f'<text x="{x+20}" y="{y+34}" class="heading" font-size="18" fill="#0F1012">{esc(item["platform"])}</text>')
-        parts.append(f'<text x="{x+20}" y="{y+78}" class="title" font-size="34" fill="#0F1012">{esc(item["count"])}</text>')
-        parts.append(f'<text x="{x+20}" y="{y+102}" class="mono" font-size="12" fill="#0F1012">{esc(item["label"])}</text>')
-        parts.append(f'<rect x="{x+20}" y="{y+118}" width="{card_w-40}" height="8" rx="4" fill="#0F1012" opacity="0.22"/>')
-        parts.append(f'<rect x="{x+20}" y="{y+118}" width="{bar_w}" height="8" rx="4" fill="#0F1012"/>')
-    write_card("10-cp-stats.svg", wrap_svg(w, h, used, "", "\n".join(parts)))
-
-def build_11_projects():
-    w, h = 630, 220
-    for proj in USER_CONFIG["projects"]:
-        used = proj["name"] + "Public" + proj["desc_1"] + proj["desc_2"] + proj["lang"]
-        bg = proj["bg"]
-        tech_svg = []
-        for idx, tk in enumerate(proj["tech"]):
-            tx = 460 + idx * 44
-            tech_svg.append(f'<circle cx="{tx+14}" cy="176" r="15" fill="#0F1012"/>')
-            tech_svg.append(icon_markup(tk, tx + 5, 167, 18, bg))
-
-        body = f'''
-        <rect x="0" y="0" width="{w}" height="{h}" rx="18" fill="{bg}"/>
-        <text x="28" y="48" class="title" font-size="24" fill="#0F1012">{esc(proj["name"])}</text>
-        <rect x="525" y="26" width="74" height="26" rx="13" fill="#0F1012"/>
-        <text x="562" y="43" text-anchor="middle" class="mono" font-size="12" fill="#F3EEE6">Public</text>
-
-        <text x="28" y="92" class="body" font-size="16" fill="#0F1012">{esc(proj["desc_1"])}</text>
-        <text x="28" y="116" class="body" font-size="16" fill="#0F1012">{esc(proj["desc_2"])}</text>
-
-        <rect x="28" y="160" width="104" height="30" rx="15" fill="#0F1012"/>
-        <text x="80" y="180" text-anchor="middle" class="mono" font-size="13" fill="#F3EEE6">{esc(proj["lang"])}</text>
-        {"".join(tech_svg)}
-        '''
-        write_card(proj["file"], wrap_svg(w, h, used, "", body))
-
-def build_12_buttons_and_footer():
-    w, h = 180, 72
-    for btn in USER_CONFIG["buttons"]:
-        used = btn["label"]
-        acc = btn["accent"]
-        body = f'''
-        <rect x="4" y="4" width="{w-8}" height="{h-8}" rx="14" fill="#16181D" stroke="#26292E"/>
-        {icon_markup(btn["icon"], 22, 24, 22, acc)}
-        <text x="54" y="41" class="heading" font-size="16">{esc(btn["label"])}</text>
-        <line x1="22" y1="56" x2="{w-22}" y2="56" stroke="{acc}" stroke-width="2.5" stroke-linecap="round"/>
-        '''
-        write_card(btn["file"], wrap_svg(w, h, used, "", body))
-
-    footer_text = "Thanks for stopping by - let's build something that scales."
-    css = """
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .cursor { animation: blink 1s infinite; }
-    """
-    tw = FONTS.measure_text("mono_400", footer_text, 16)
-    start_x = (1280 - tw) / 2
-    body = f'''
-    <text x="{start_x:.1f}" y="38" class="mono" font-size="16" fill="{PALETTE["muted"]}">{esc(footer_text)}</text>
-    <rect x="{start_x + tw + 6:.1f}" y="23" width="9" height="18" fill="{PALETTE["tangerine"]}" class="cursor"/>
-    '''
-    write_card("12h-footer.svg", wrap_svg(1280, 64, footer_text, css, body))
-
-def render_all():
-    data = fetch_github_data()
-    build_01_header(data)
-    build_02_about_chat()
-    build_03_tech_stack()
-    build_04_stats_and_langs(data)
-    build_05_streak(data)
-    build_06_tetris(data)
-    build_07_activity_3d(data)
-    build_08_trophies(data)
-    build_09_achievements()
-    build_10_cp_stats()
-    build_11_projects()
-    build_12_buttons_and_footer()
-
-if __name__ == "__main__":
-    render_all()
+def build_09_achievements
